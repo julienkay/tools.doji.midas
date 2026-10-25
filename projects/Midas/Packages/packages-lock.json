@@ -6,8 +6,8 @@
       "source": "local",
       "dependencies": {}
     },
-    "com.doji.midas": {
-      "version": "file:../../../com.doji.midas",
+    "tools.doji.midas": {
+      "version": "file:../../../tools.doji.midas",
       "depth": 0,
       "source": "local",
       "dependencies": {

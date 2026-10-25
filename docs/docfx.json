@@ -6,7 +6,7 @@
           "files": [
             "**/*.cs"
           ],
-          "src": "../com.doji.midas"
+          "src": "../tools.doji.midas"
         }
       ],
       "dest": "api",

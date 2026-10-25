@@ -11,7 +11,7 @@ namespace Doji.AI.Depth {
         public static CoroutineRunner Instance {
             get {
                 if (_instance == null) {
-                    GameObject coroutineRunner = new GameObject("com.doji.midas_CoroutineRunner");
+                    GameObject coroutineRunner = new GameObject("tools.doji.midas_CoroutineRunner");
                     _instance = coroutineRunner.AddComponent<CoroutineRunner>();
                     coroutineRunner.hideFlags = HideFlags.HideInHierarchy | HideFlags.HideInInspector;
                     DontDestroyOnLoad(coroutineRunner);

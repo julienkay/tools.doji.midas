@@ -55,7 +55,7 @@ namespace Doji.AI.Depth.Editor.Tests
         [Test]
         public void Manifest_SelectsEveryModelTypeAndOnlyTheDefaultIsRequired()
         {
-            var manifest = JsonUtility.FromJson<Manifest>(File.ReadAllText("Packages/com.doji.midas/hf-hub-manifest.json"));
+            var manifest = JsonUtility.FromJson<Manifest>(File.ReadAllText("Packages/tools.doji.midas/hf-hub-manifest.json"));
             var model = manifest.models.Single(m => m.id == ModelExtensions.RepositoryId);
 
             foreach (ModelType modelType in System.Enum.GetValues(typeof(ModelType)))

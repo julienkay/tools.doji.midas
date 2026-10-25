@@ -48,7 +48,7 @@ The comparison below is only meant to give a rough overview of the capabilities 
 Judging the quality of a depth map from just a 2D image is hard. Consider using the WebcamSample that is included with the package to see how the different models perform when when projecting the estimated depth back into 3D as a point cloud.
 ![samples](../images/model_samples.webp)
 
-[colab]: https://github.com/julienkay/com.doji.midas/blob/master/tools/MiDaS_ONNX_Export.ipynb
+[colab]: https://github.com/julienkay/tools.doji.midas/blob/master/tools/MiDaS_ONNX_Export.ipynb
 [hf_repo]: https://huggingface.co/julienkay/sentis-MiDaS
 [hf_hub_docs]: https://docs.doji-tech.com/tools.doji.hf-hub/manual/getting-started-project-users.html
 [docs_official]: https://github.com/isl-org/MiDaS

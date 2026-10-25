@@ -76,7 +76,7 @@ namespace Doji.AI.Depth {
         /// <summary>
         /// The package whose hf-hub-manifest.json selects the model files.
         /// </summary>
-        internal const string PackageId = "com.doji.midas";
+        internal const string PackageId = "tools.doji.midas";
 
         /// <summary>
         /// The Hugging Face repository that contains the MiDaS ONNX exports.

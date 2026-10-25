@@ -1,5 +1,5 @@
 {
-  "name": "com.doji.midas",
+  "name": "tools.doji.midas",
   "version": "2.0.0",
   "displayName": "MiDaS",
   "description": "Monocular Depth Estimation with Unity Sentis",
@@ -13,7 +13,7 @@
     "url": "https://www.doji-tech.com/",
     "email": "support@doji-tech.com"
   },
-  "documentationUrl": "https://docs.doji-tech.com/com.doji.midas/",
+  "documentationUrl": "https://docs.doji-tech.com/tools.doji.midas/",
   "samples": [
     {
       "displayName": "Shared Sample Assets (Required)",
