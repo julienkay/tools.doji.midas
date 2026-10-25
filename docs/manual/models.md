@@ -1,6 +1,6 @@
 # MiDaS Models
 
-There are variety of different MiDaS models available. To be able to use them with Unity Sentis, the official models were converted to ONNX using [this colab notebook][colab]. The package loads them from [julienkay/sentis-MiDaS][hf_repo] through AI Model Hub (`tools.doji.hf-hub`).
+There are variety of different MiDaS models available. To be able to use them with Unity Sentis, the official models were converted to ONNX using [this colab notebook][colab]. The package loads them from [julienkay/sentis-MiDaS][hf_repo] through AI Model Hub (`tools.doji.model-hub`).
 
 
 ## Overview
@@ -23,7 +23,7 @@ There are variety of different MiDaS models available. To be able to use them wi
 
 ## Get The Models
 
-The package lists `julienkay/sentis-MiDaS` in its `hf-hub-manifest.json`. `midas_v21_small_256` is required; every other model is an optional file, so each project downloads only the models it uses. Turn them on in `Window > AI Model Hub` under **Optional files**, then click **Download & Import**. See the [AI Model Hub manual][hf_hub_docs].
+The package lists `julienkay/sentis-MiDaS` in its `model-hub-manifest.json`. `midas_v21_small_256` is required; every other model is an optional file, so each project downloads only the models it uses. Turn them on in `Window > AI Model Hub` under **Optional files**, then click **Download & Import**. See the [AI Model Hub manual][model_hub_docs].
 
 Pass the @Doji.AI.Depth.ModelType to @Doji.AI.Depth.Midas.CreateAsync* or to the constructor to choose the model. If the model is not included in the project, they throw an exception that names the model and its file.
 
@@ -50,7 +50,7 @@ Judging the quality of a depth map from just a 2D image is hard. Consider using 
 
 [colab]: https://github.com/julienkay/tools.doji.midas/blob/master/tools/MiDaS_ONNX_Export.ipynb
 [hf_repo]: https://huggingface.co/julienkay/sentis-MiDaS
-[hf_hub_docs]: https://docs.doji-tech.com/tools.doji.hf-hub/manual/getting-started-project-users.html
+[model_hub_docs]: https://docs.doji-tech.com/tools.doji.model-hub/manual/getting-started-project-users.html
 [docs_official]: https://github.com/isl-org/MiDaS
 [1]: https://huggingface.co/julienkay/sentis-MiDaS/blob/main/onnx/midas_v21_small_256.onnx
 [2]: https://huggingface.co/julienkay/sentis-MiDaS/blob/main/onnx/midas_v21_384.onnx

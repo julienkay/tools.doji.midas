@@ -1,4 +1,4 @@
-# Models come from Hugging Face through tools.doji.hf-hub. Never commit them.
+# Models come from Hugging Face through tools.doji.model-hub. Never commit them.
 *.onnx
 *.onnx.meta
 *.onnx_data

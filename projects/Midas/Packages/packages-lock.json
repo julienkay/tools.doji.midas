@@ -190,8 +190,8 @@
       "source": "local",
       "dependencies": {}
     },
-    "tools.doji.hf-hub": {
-      "version": "file:../../../../tools.doji.hf-hub/tools.doji.hf-hub",
+    "tools.doji.model-hub": {
+      "version": "file:../../../../tools.doji.hf-hub/tools.doji.model-hub",
       "depth": 0,
       "source": "local",
       "dependencies": {
@@ -206,7 +206,7 @@
       "depth": 0,
       "source": "local",
       "dependencies": {
-        "tools.doji.hf-hub": "1.0.0",
+        "tools.doji.model-hub": "1.0.0",
         "com.unity.ai.inference": "2.6.1"
       }
     },

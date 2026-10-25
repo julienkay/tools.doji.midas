@@ -74,7 +74,7 @@ namespace Doji.AI.Depth {
         internal const string RepositoryId = "julienkay/sentis-MiDaS";
 
         /// <summary>
-        /// The package whose hf-hub-manifest.json selects the model files.
+        /// The package whose model-hub-manifest.json selects the model files.
         /// </summary>
         internal const string PackageId = "tools.doji.midas";
 

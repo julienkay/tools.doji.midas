@@ -32,7 +32,7 @@
     "com.unity.ugui": "2.6.0",
     "tools.doji.downloads": "file:../../../../tools.doji.downloads/tools.doji.downloads",
     "tools.doji.formats.onnx": "file:../../../../tools.doji.formats.onnx/tools.doji.formats.onnx",
-    "tools.doji.hf-hub": "file:../../../../tools.doji.hf-hub/tools.doji.hf-hub",
+    "tools.doji.model-hub": "file:../../../../tools.doji.hf-hub/tools.doji.model-hub",
     "tools.doji.midas": "file:../../../tools.doji.midas",
     "tools.doji.onnx-model-loader": "file:../../../../tools.doji.onnx-model-loader/tools.doji.onnx-model-loader"
   },

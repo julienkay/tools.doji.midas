@@ -6,7 +6,7 @@ This page will cover the basics of using the Midas package.
 
 The package does not contain model files. It loads them from the Hugging Face repository
 [julienkay/sentis-MiDaS](https://huggingface.co/julienkay/sentis-MiDaS) through AI Model Hub
-(`tools.doji.hf-hub`), which Package Manager installs with the package.
+(`tools.doji.model-hub`), which Package Manager installs with the package.
 
 1. Open `Window > AI Model Hub`.
 2. Select `julienkay/sentis-MiDaS`. `midas_v21_small_256` is always included. Turn on the other models you
@@ -14,7 +14,7 @@ The package does not contain model files. It loads them from the Hugging Face re
 3. Click **Download & Import**.
 
 Builds bundle the imported models by default. To download them in the player instead, see the
-[AI Model Hub manual][hf_hub_docs]. A player that downloads ONNX models also needs the ONNX Model Loader
+[AI Model Hub manual][model_hub_docs]. A player that downloads ONNX models also needs the ONNX Model Loader
 package (`tools.doji.onnx-model-loader`) to convert them.
 
 
@@ -94,4 +94,4 @@ midas.Backend = BackendType.CPU;
 
 Set the NormalizeDepth property to true if you want to normalize the estimated depth values between 0 and 1. This is mainly useful for visualization.
 
-[hf_hub_docs]: https://docs.doji-tech.com/tools.doji.hf-hub/manual/getting-started-project-users.html
+[model_hub_docs]: https://docs.doji-tech.com/tools.doji.model-hub/manual/getting-started-project-users.html

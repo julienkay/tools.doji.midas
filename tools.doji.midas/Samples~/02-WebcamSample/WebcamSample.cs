@@ -21,7 +21,7 @@ namespace Doji.AI.Depth.Samples {
         private bool _paused;
 
         public async void Start() {
-            // Loads the model from HF Hub; a model that is downloaded at runtime is fetched first.
+            // Loads the model from AI Model Hub; a model that is downloaded at runtime is fetched first.
             var midas = await Midas.CreateAsync(Model);
             if (this == null) {
                 midas.Dispose();

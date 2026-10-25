@@ -6,7 +6,7 @@ using UnityEngine;
 namespace Doji.AI.Depth.Editor.Tests
 {
     /// <summary>
-    /// Locks MiDaS-to-HF-Hub mapping so runtime lookup stays stable across package updates.
+    /// Locks MiDaS-to-AI Model Hub mapping so runtime lookup stays stable across package updates.
     /// </summary>
     public sealed class ModelTypeExtensionsTests
     {
@@ -55,7 +55,7 @@ namespace Doji.AI.Depth.Editor.Tests
         [Test]
         public void Manifest_SelectsEveryModelTypeAndOnlyTheDefaultIsRequired()
         {
-            var manifest = JsonUtility.FromJson<Manifest>(File.ReadAllText("Packages/tools.doji.midas/hf-hub-manifest.json"));
+            var manifest = JsonUtility.FromJson<Manifest>(File.ReadAllText("Packages/tools.doji.midas/model-hub-manifest.json"));
             var model = manifest.models.Single(m => m.id == ModelExtensions.RepositoryId);
 
             foreach (ModelType modelType in System.Enum.GetValues(typeof(ModelType)))
@@ -66,7 +66,7 @@ namespace Doji.AI.Depth.Editor.Tests
                 }
 
                 var file = model.files.SingleOrDefault(f => f.path == modelType.RepoPath());
-                Assert.That(file, Is.Not.Null, $"{modelType.RepoPath()} is not in hf-hub-manifest.json");
+                Assert.That(file, Is.Not.Null, $"{modelType.RepoPath()} is not in model-hub-manifest.json");
                 Assert.That(file.optional, Is.EqualTo(modelType != ModelType.midas_v21_small_256), modelType.ToString());
             }
         }

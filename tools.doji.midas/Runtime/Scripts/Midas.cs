@@ -103,7 +103,7 @@ namespace Doji.AI.Depth {
         /// Initializes a new instance of MiDaS and loads the model without waiting.
         /// </summary>
         /// <remarks>
-        /// The model comes from HF Hub (<c>tools.doji.hf-hub</c>). Loading without waiting works in the Editor and
+        /// The model comes from AI Model Hub (<c>tools.doji.model-hub</c>). Loading without waiting works in the Editor and
         /// for bundled models on Windows, macOS, Linux and iOS. On Android and the Web, or when the model is
         /// downloaded at runtime, use <see cref="CreateAsync"/>.
         /// </remarks>
@@ -131,7 +131,7 @@ namespace Doji.AI.Depth {
         }
 
         /// <summary>
-        /// Loads the model from HF Hub and creates a MiDaS instance. Works on every platform, and for
+        /// Loads the model from AI Model Hub and creates a MiDaS instance. Works on every platform, and for
         /// bundled and downloaded models. A downloaded model is fetched on first use.
         /// </summary>
         /// <param name="modelType">The MiDaS model to load. The project must include it in Model Hub.</param>

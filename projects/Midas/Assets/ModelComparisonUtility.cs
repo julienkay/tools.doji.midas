@@ -57,7 +57,7 @@ namespace MidasSample {
                         outputTextures.Add(coloredDepth);
                     }
                 } catch (Exception exception) {
-                    Debug.LogWarning($"Model {modelType} could not be loaded from HF Hub runtime data. Sync MiDaS repository in HF Hub first.\n{exception.Message}");
+                    Debug.LogWarning($"Model {modelType} could not be loaded from AI Model Hub runtime data. Sync MiDaS repository in AI Model Hub first.\n{exception.Message}");
                     outputTextures.Add(null);
                 }
             }
