@@ -8,81 +8,70 @@
     }
 
     SubShader {
-        Tags { "RenderType"="Opaque" }
+        Tags { "RenderType"="Opaque" "RenderPipeline"="UniversalPipeline" }
         LOD 100
 
         Pass {
+            Name "Unlit"
 
-            CGPROGRAM
+            HLSLPROGRAM
             #pragma vertex vert
             #pragma fragment frag
-            #pragma multi_compile_instancing
             #pragma target 4.5
 
-            #include "UnityCG.cginc"
+            #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
 
-            sampler2D _MainTex;
-            sampler2D _Depth;
-            half4 _Depth_TexelSize;
+            TEXTURE2D(_MainTex);
+            SAMPLER(sampler_MainTex);
+            TEXTURE2D(_Depth);
+            SAMPLER(sampler_Depth);
+            float4 _Depth_TexelSize;
 
             float _Scale;
             float _Shift;
             float _PointScale;
-            float _PredMin;
-            float _PredMax;
-            float _Min;
-            float _Max;
 
             // the model matrix of the point cloud renderer
             float4x4 _Transform;
 
-            struct appdata {
-                float4 vertex : POSITION;
-                float2 uv : TEXCOORD0;
-                UNITY_VERTEX_INPUT_INSTANCE_ID
+            struct Attributes {
+                float4 positionOS : POSITION;
             };
 
-            struct v2f {
-                float4 vertex : SV_POSITION;
+            struct Varyings {
+                float4 positionCS : SV_POSITION;
                 float2 uv : TEXCOORD0;
-                UNITY_VERTEX_OUTPUT_STEREO
             };
 
-            v2f vert(appdata v, uint instanceID : SV_InstanceID) {
-                v2f o;
-                
-                UNITY_SETUP_INSTANCE_ID(v);
-                UNITY_INITIALIZE_OUTPUT(v2f, o);
-                UNITY_INITIALIZE_VERTEX_OUTPUT_STEREO(o);
-    
-                int width = _Depth_TexelSize.z;
-                int height = _Depth_TexelSize.w;
-    
-                // Calculate UV coordinates based on instance ID
+            // DepthPointRenderer draws one instance per depth texel with Graphics.DrawMeshInstancedIndirect.
+            Varyings vert(Attributes input, uint instanceID : SV_InstanceID) {
+                Varyings output;
+
+                uint width = (uint)_Depth_TexelSize.z;
+
+                // the texel this instance draws
                 float2 uv = float2((instanceID % width) + 0.5, (instanceID / width) + 0.5) * _Depth_TexelSize.xy;
 
                 // sample depth
-                float depth = tex2Dlod(_Depth, float4(uv, 0, 0));
+                float depth = SAMPLE_TEXTURE2D_LOD(_Depth, sampler_Depth, uv, 0).r;
                 depth = 1 / ((_Scale * depth) + (_Shift));
 
                 // position the quad
-                float pointSpacing = _Depth_TexelSize * 40;
-                float4 pos = float4(v.vertex.xy * _Depth_TexelSize * _PointScale * 6.5, v.vertex.zw);
-                pos += float4(((uv  -float2(0.5, 0.5)) / pointSpacing), depth, 1);
-                pos = mul(_Transform, pos); 
-                pos = mul(UNITY_MATRIX_VP, pos); 
+                float pointSpacing = _Depth_TexelSize.x * 40;
+                float4 pos = float4(input.positionOS.xy * _Depth_TexelSize.xy * _PointScale * 6.5, input.positionOS.zw);
+                pos += float4(((uv - float2(0.5, 0.5)) / pointSpacing), depth, 1);
+                pos = mul(_Transform, pos);
 
-                o.vertex = pos;
-                o.uv = uv;
-            
-                return o;
+                output.positionCS = mul(UNITY_MATRIX_VP, pos);
+                output.uv = uv;
+                return output;
             }
 
-            fixed4 frag(v2f i) : SV_Target {
-                return tex2D(_MainTex, i.uv);
+            half4 frag(Varyings input) : SV_Target {
+                return SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, input.uv);
             }
 
-            ENDCG
+            ENDHLSL
         }
     }
 }
