@@ -1,5 +1,6 @@
 {
   "dependencies": {
+    "com.unity.pipeline": "0.8.0-exp.1",
     "com.doji.chromatic": "file:../../../../com.doji.chromatic/com.doji.chromatic",
     "com.unity.ide.rider": "3.0.40",
     "com.unity.ide.visualstudio": "2.0.27",
@@ -32,7 +33,7 @@
     "com.unity.ugui": "2.6.0",
     "tools.doji.downloads": "file:../../../../tools.doji.downloads/tools.doji.downloads",
     "tools.doji.formats.onnx": "file:../../../../tools.doji.formats.onnx/tools.doji.formats.onnx",
-    "tools.doji.model-hub": "file:../../../../tools.doji.hf-hub/tools.doji.model-hub",
+    "tools.doji.model-hub": "file:../../../../tools.doji.model-hub/tools.doji.model-hub",
     "tools.doji.midas": "file:../../../tools.doji.midas",
     "tools.doji.onnx-model-loader": "file:../../../../tools.doji.onnx-model-loader/tools.doji.onnx-model-loader"
   },
