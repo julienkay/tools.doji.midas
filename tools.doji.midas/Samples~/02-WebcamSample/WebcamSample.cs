@@ -8,7 +8,7 @@ namespace Doji.AI.Depth.Samples {
 
     public class WebcamSample : MonoBehaviour {
 
-        [HubModel(Midas.PackageId)]
+        [HubModel(typeof(Midas))]
         public HubModelReference Model = Midas.DefaultModel;
 
         private Midas _midas;

@@ -8,7 +8,7 @@ namespace Doji.AI.Depth.Samples {
 
     public class BasicSample : MonoBehaviour {
 
-        [HubModel(Midas.PackageId)]
+        [HubModel(typeof(Midas))]
         public HubModelReference Model = Midas.DefaultModel;
 
         public Texture2D SampleImage;

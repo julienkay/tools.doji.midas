@@ -63,7 +63,7 @@ A simple example on how to use the library can also be found in the 'Basic Sampl
 
 ## Choosing a Model
 
-The default model is @Doji.AI.Depth.Midas.DefaultModel, MiDaS v2.1 Small. Pass the path of another model in
+The default model, `Midas.DefaultModel`, is MiDaS v2.1 Small. Pass the path of another model in
 the [julienkay/sentis-MiDaS](https://huggingface.co/julienkay/sentis-MiDaS) repository to load it. The project
 must include it in `Window > AI Model Hub`:
 
@@ -75,7 +75,7 @@ To let users pick a model in the Inspector, add a `HubModelReference` field with
 dropdown lists the MiDaS models, and marks the ones the project does not include yet:
 
 ```CSharp
-[HubModel(Midas.PackageId)]
+[HubModel(typeof(Midas))]
 public HubModelReference Model = Midas.DefaultModel;
 
 private async void Start() {

@@ -17,6 +17,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 - The constructors take an optional `BackendType`.
 - Models are named by their path in the repository, for example `onnx/dpt_swin2_tiny_256.onnx`, instead of the `ModelType` enum. `Midas.DefaultModel` is the default.
 - `new Midas(Model)` reads the input size from the model and needs no model type.
+- `Midas` derives from `PretrainedModel<Midas>` of AI Model Hub, which provides the `FromPretrained` methods, `DefaultModel`, `PackageId`, `Name`, and `Backend`. The class is sealed.
 
 ### Added
 

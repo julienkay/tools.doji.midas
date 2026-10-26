@@ -25,7 +25,7 @@ There are variety of different MiDaS models available. To be able to use them wi
 
 The package lists `julienkay/sentis-MiDaS` in its `model-hub-manifest.json`. `midas_v21_small_256` is required; every other model is an optional file, so each project downloads only the models it uses. Turn them on in `Window > AI Model Hub` under **Optional files**, then click **Download & Import**. See the [AI Model Hub manual][model_hub_docs].
 
-Pass the model's path, for example `onnx/dpt_swin2_tiny_256.onnx`, to @Doji.AI.Depth.Midas.FromPretrainedAsync*, or choose it with a `[HubModel(Midas.PackageId)]` field in the Inspector. If the model is not included in the project, loading throws an exception that names the model and its file.
+Pass the model's path, for example `onnx/dpt_swin2_tiny_256.onnx`, to `Midas.FromPretrainedAsync`, or choose it with a `[HubModel(typeof(Midas))]` field in the Inspector. If the model is not included in the project, loading throws an exception that names the model and its file.
 
 
 ## Which Model To Use
