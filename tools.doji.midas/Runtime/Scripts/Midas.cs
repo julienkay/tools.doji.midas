@@ -55,7 +55,7 @@ namespace Doji.AI.Depth {
         private Tensor<float> _input;
 
         /// <summary>
-        /// Caches the last predicted output
+        /// Caches the last predicted output, before normalization
         /// </summary>
         private Tensor<float> _predictedDepth;
 
@@ -133,11 +133,9 @@ namespace Doji.AI.Depth {
             int width = _predictedDepth.shape[2];
             _predictedDepth.Reshape(_predictedDepth.shape.Unsqueeze(1));
 
-            // normalize
-            if (NormalizeDepth) {
-                _predictedDepth = Normalize(_predictedDepth);
-            }
-            TextureConverter.RenderToTexture(_predictedDepth, Result);
+            // Keep the raw prediction for GetMinMax; the normalized tensor belongs to the normalization worker.
+            var depth = NormalizeDepth ? Normalize(_predictedDepth) : _predictedDepth;
+            TextureConverter.RenderToTexture(depth, Result);
 
             Result.name = $"{input.name}_depth_{Name}";
             _estimationRunning = false;
@@ -171,11 +169,9 @@ namespace Doji.AI.Depth {
             int width = _predictedDepth.shape[2];
             _predictedDepth.Reshape(_predictedDepth.shape.Unsqueeze(1));
 
-            // normalize
-            if (NormalizeDepth) {
-                _predictedDepth = Normalize(_predictedDepth);
-            }
-            TextureConverter.RenderToTexture(_predictedDepth, Result);
+            // Keep the raw prediction for GetMinMax; the normalized tensor belongs to the normalization worker.
+            var depth = NormalizeDepth ? Normalize(_predictedDepth) : _predictedDepth;
+            TextureConverter.RenderToTexture(depth, Result);
 
             Result.name = $"{input.name}_depth_{Name}";
             _estimationRunning = false;
