@@ -15,12 +15,18 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 - Requires Unity 6000.3 or later and Sentis 2.6.1 (`com.unity.ai.inference`).
 - Changing `Backend` reuses the loaded model instead of loading it again.
 - The constructors take an optional `BackendType`.
+- Models are named by their path in the repository, for example `onnx/dpt_swin2_tiny_256.onnx`, instead of the `ModelType` enum. `Midas.DefaultModel` is the default.
+- `new Midas(Model)` reads the input size from the model and needs no model type.
 
 ### Added
 
-- `Midas.CreateAsync` loads the model on every platform, also when builds download models at runtime.
+- `Midas.FromPretrainedAsync` loads the model on every platform, also when builds download models at runtime. It takes a model path, a file path of your own, or a `HubModelReference`. `Midas.FromPretrained` loads without waiting where that works.
+- `new Midas(ModelAsset)` uses a model asset of your own.
+- The samples choose the model with a `[HubModel]` dropdown in the Inspector. The manifest gives each model a label with its size.
 
 ### Removed
+
+- `ModelType`, the `Midas.ModelType` property, and `new Midas(ModelType)`. Use `Midas.FromPretrainedAsync("onnx/<model>.onnx")`, or create a new instance to change the model.
 
 - The `EstimateDepth(Texture, object)` overload, which was not implemented.
 - The Editor assembly `Doji.Midas.Editor`, which downloaded models into the package.

@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using System.IO;
 using System.Threading;
 using System.Threading.Tasks;
 using Doji.AI.ModelHub;
@@ -18,19 +19,22 @@ namespace Doji.AI.Depth {
     public class Midas : IDisposable {
 
         /// <summary>
-        /// Which of the MiDaS models to run.
+        /// The package id that AI Model Hub knows this package by. Use it with <see cref="HubModelAttribute"/> and
+        /// <see cref="Hub.GetModelFiles"/>.
         /// </summary>
-        public ModelType ModelType {
-            get => _modelType;
-            set {
-                if (_modelType != value) {
-                    Dispose();
-                    _modelType = value;
-                    InitializeNetwork();
-                }
-            }
-        }
-        private ModelType _modelType;
+        public const string PackageId = "tools.doji.midas";
+
+        /// <summary>
+        /// The Hugging Face repository with the MiDaS models.
+        /// </summary>
+        public const string RepoId = "julienkay/sentis-MiDaS";
+
+        /// <summary>
+        /// The model that loads when you name none: MiDaS v2.1 Small, 63 MB. It is the only model the package
+        /// always includes. To download it yourself, fetch
+        /// <c>https://huggingface.co/julienkay/sentis-MiDaS/resolve/main/onnx/midas_v21_small_256.onnx</c>.
+        /// </summary>
+        public static HubModelReference DefaultModel => new HubModelReference(PackageId, RepoId, "onnx/midas_v21_small_256.onnx");
 
         /// <summary>
         /// Which <see cref="BackendType"/> to run the model with.
@@ -100,79 +104,116 @@ namespace Doji.AI.Depth {
         private bool _estimationRunning = false;
 
         /// <summary>
-        /// Initializes a new instance of MiDaS and loads the model without waiting.
+        /// Creates a MiDaS instance for a model that is already loaded. The input size comes from the model, so any
+        /// MiDaS model works, also one you converted yourself.
         /// </summary>
-        /// <remarks>
-        /// The model comes from AI Model Hub (<c>tools.doji.model-hub</c>). Loading without waiting works in the Editor and
-        /// for bundled models on Windows, macOS, Linux and iOS. On Android and the Web, or when the model is
-        /// downloaded at runtime, use <see cref="CreateAsync"/>.
-        /// </remarks>
-        public Midas(ModelType modelType = ModelType.midas_v21_small_256, BackendType backend = BackendType.GPUCompute) {
-            _modelType = modelType;
+        public Midas(Model model, BackendType backend = BackendType.GPUCompute)
+            : this(model, backend, "midas") { }
+
+        /// <summary>
+        /// Creates a MiDaS instance for a model asset in your project.
+        /// </summary>
+        public Midas(ModelAsset modelAsset, BackendType backend = BackendType.GPUCompute)
+            : this(ModelLoader.Load(modelAsset ?? throw new ArgumentNullException(nameof(modelAsset))), backend, modelAsset.name) { }
+
+        private Midas(Model model, BackendType backend, string name) {
+            _name = name;
             _backend = backend;
-            InitializeNetwork();
+            InitializeNetwork(model ?? throw new ArgumentNullException(nameof(model)));
         }
 
         /// <summary>
-        /// Initializes a new instance of MiDaS with a model that you loaded yourself.
+        /// Loads a model and creates a MiDaS instance. Works on every platform; a model that the project downloads
+        /// at runtime is fetched on first use.
         /// </summary>
-        public Midas(Model model, BackendType backend = BackendType.GPUCompute) {
-            _modelType = ModelType.Unknown;
-            _name = "unknown-midas";
-            _backend = backend;
-            InitializeNetwork(model);
-        }
-
-        private Midas(ModelType modelType, Model model, BackendType backend) {
-            _modelType = modelType;
-            _name = modelType.FileName();
-            _backend = backend;
-            InitializeNetwork(model);
-        }
-
-        /// <summary>
-        /// Loads the model from AI Model Hub and creates a MiDaS instance. Works on every platform, and for
-        /// bundled and downloaded models. A downloaded model is fetched on first use.
-        /// </summary>
-        /// <param name="modelType">The MiDaS model to load. The project must include it in Model Hub.</param>
+        /// <param name="model">
+        /// Null for <see cref="DefaultModel"/>. A path of a <c>.sentis</c> or <c>.onnx</c> file loads that file.
+        /// Anything else is a file of the package's model, for example <c>onnx/dpt_swin2_tiny_256.onnx</c>; the
+        /// project must include it in <c>Window &gt; AI Model Hub</c>.
+        /// </param>
         /// <param name="backend">The backend to run the model with.</param>
         /// <param name="progress">Reports download progress when the model is downloaded at runtime.</param>
         /// <param name="cancellationToken">Cancels the download.</param>
-        public static async Task<Midas> CreateAsync(
-            ModelType modelType = ModelType.midas_v21_small_256,
+        public static Task<Midas> FromPretrainedAsync(
+            string model = null,
             BackendType backend = BackendType.GPUCompute,
             IProgress<DownloadProgress> progress = null,
             CancellationToken cancellationToken = default) {
 
-            Model model;
-            try {
-                model = await Hub.LoadModelAsync(ModelExtensions.PackageId, modelType.RepoId(), modelType.RepoPath(), progress, cancellationToken);
-            } catch (Exception exception) when (!(exception is OperationCanceledException)) {
-                throw LoadException(modelType, exception);
-            }
-            return new Midas(modelType, model, backend);
+            return IsFilePath(model)
+                ? Task.FromResult(new Midas(Hub.LoadModelFromFile(model), backend, Path.GetFileNameWithoutExtension(model)))
+                : FromPretrainedAsync(ToReference(model), backend, progress, cancellationToken);
         }
 
-        private void InitializeNetwork() {
-            if (_modelType == ModelType.Unknown) {
-                throw new InvalidOperationException("Not a valid model type.");
-            }
+        /// <summary>
+        /// Loads a model chosen with the <see cref="HubModelAttribute"/> picker or from <see cref="Hub.GetModelFiles"/>,
+        /// and creates a MiDaS instance. Works on every platform.
+        /// </summary>
+        /// <param name="model">The model to load. Null for <see cref="DefaultModel"/>.</param>
+        public static async Task<Midas> FromPretrainedAsync(
+            HubModelReference model,
+            BackendType backend = BackendType.GPUCompute,
+            IProgress<DownloadProgress> progress = null,
+            CancellationToken cancellationToken = default) {
 
-            _name = _modelType.FileName();
-
-            Model model;
+            model ??= DefaultModel;
+            Model loaded;
             try {
-                model = Hub.LoadModel(ModelExtensions.PackageId, _modelType.RepoId(), _modelType.RepoPath());
-            } catch (Exception exception) {
-                throw LoadException(_modelType, exception);
+                loaded = await model.LoadAsync(progress, cancellationToken);
+            } catch (Exception exception) when (IsHubFile(model) && !(exception is OperationCanceledException)) {
+                throw LoadException(model, exception);
             }
-            InitializeNetwork(model);
+            return new Midas(loaded, backend, GetName(model));
         }
 
-        private static InvalidOperationException LoadException(ModelType modelType, Exception exception) {
+        /// <summary>
+        /// Loads a model without waiting, like <see cref="FromPretrainedAsync(string,BackendType,IProgress{DownloadProgress},CancellationToken)"/>.
+        /// Works in the Editor and for bundled models on Windows, macOS, Linux and iOS. On Android and the Web, or
+        /// when the model is downloaded at runtime, use <c>FromPretrainedAsync</c>.
+        /// </summary>
+        public static Midas FromPretrained(string model = null, BackendType backend = BackendType.GPUCompute) {
+            return IsFilePath(model)
+                ? new Midas(Hub.LoadModelFromFile(model), backend, Path.GetFileNameWithoutExtension(model))
+                : FromPretrained(ToReference(model), backend);
+        }
+
+        /// <summary>
+        /// Loads a model without waiting, where <see cref="FromPretrained(string,BackendType)"/> can.
+        /// </summary>
+        public static Midas FromPretrained(HubModelReference model, BackendType backend = BackendType.GPUCompute) {
+            model ??= DefaultModel;
+            Model loaded;
+            try {
+                loaded = model.Load();
+            } catch (Exception exception) when (IsHubFile(model)) {
+                throw LoadException(model, exception);
+            }
+            return new Midas(loaded, backend, GetName(model));
+        }
+
+        /// <summary>
+        /// A string names a file when that file exists or when it is an absolute path. A missing absolute path then
+        /// fails with its path instead of a lookup in the manifest.
+        /// </summary>
+        private static bool IsFilePath(string model) {
+            return !string.IsNullOrWhiteSpace(model) && (File.Exists(model) || Path.IsPathRooted(model));
+        }
+
+        private static HubModelReference ToReference(string repoPath) {
+            return string.IsNullOrWhiteSpace(repoPath) ? DefaultModel : new HubModelReference(PackageId, RepoId, repoPath);
+        }
+
+        private static string GetName(HubModelReference model) {
+            return model.ModelAsset != null ? model.ModelAsset.name : Path.GetFileNameWithoutExtension(model.RepoPath);
+        }
+
+        private static bool IsHubFile(HubModelReference model) {
+            return !model.IsEmpty && model.ModelAsset == null;
+        }
+
+        private static InvalidOperationException LoadException(HubModelReference model, Exception exception) {
             return new InvalidOperationException(
-                $"Could not load MiDaS model '{modelType}' ({ModelExtensions.RepositoryId}:{modelType.RepoPath()}). " +
-                $"Include the file in the AI Model Hub window. {exception.Message}",
+                $"Could not load MiDaS model '{model}'. Include the file in Window > AI Model Hub. {exception.Message}",
                 exception);
         }
 

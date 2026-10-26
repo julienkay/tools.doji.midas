@@ -4,6 +4,7 @@
     "references": [
         "Doji.Midas",
         "Doji.ModelHub",
+        "Unity.InferenceEngine",
         "UnityEngine.TestRunner",
         "UnityEditor.TestRunner"
     ],

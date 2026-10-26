@@ -1,5 +1,6 @@
 using System;
 using System.IO;
+using Doji.AI.ModelHub;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -7,7 +8,8 @@ namespace Doji.AI.Depth.Samples {
 
     public class BasicSample : MonoBehaviour {
 
-        public ModelType Model;
+        [HubModel(Midas.PackageId)]
+        public HubModelReference Model = Midas.DefaultModel;
 
         public Texture2D SampleImage;
         private Midas _midas;
@@ -19,7 +21,7 @@ namespace Doji.AI.Depth.Samples {
 
         public async void Start () {
             // Loads the model from AI Model Hub; a model that is downloaded at runtime is fetched first.
-            var midas = await Midas.CreateAsync(Model);
+            var midas = await Midas.FromPretrainedAsync(Model);
             if (this == null) {
                 midas.Dispose();
                 return;
@@ -80,13 +82,6 @@ namespace Doji.AI.Depth.Samples {
                     float ratio = ((float)SampleImage.width) / SampleImage.height;
                     InputImage.GetComponent<AspectRatioFitter>().aspectRatio = ratio;
                     OutputImage.GetComponent<AspectRatioFitter>().aspectRatio = ratio;
-                }
-            }
-            if (_midas != null) {
-                if (_midas.ModelType != Model) {
-                    _midas.ModelType = Model;
-                    OutputImage.texture = null;
-                    ExportButton.SetActive(false);
                 }
             }
         }

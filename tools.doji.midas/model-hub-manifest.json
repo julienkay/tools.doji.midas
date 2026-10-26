@@ -4,18 +4,18 @@
         {
             "id": "julienkay/sentis-MiDaS",
             "files": [
-                { "path": "onnx/midas_v21_small_256.onnx" },
-                { "path": "onnx/midas_v21_384.onnx", "optional": true },
-                { "path": "onnx/dpt_beit_large_512.onnx", "optional": true },
-                { "path": "onnx/dpt_beit_large_384.onnx", "optional": true },
-                { "path": "onnx/dpt_beit_base_384.onnx", "optional": true },
-                { "path": "onnx/dpt_swin2_large_384.onnx", "optional": true },
-                { "path": "onnx/dpt_swin2_base_384.onnx", "optional": true },
-                { "path": "onnx/dpt_swin2_tiny_256.onnx", "optional": true },
-                { "path": "onnx/dpt_swin_large_384.onnx", "optional": true },
-                { "path": "onnx/dpt_next_vit_large_384.onnx", "optional": true },
-                { "path": "onnx/dpt_levit_224.onnx", "optional": true },
-                { "path": "onnx/dpt_large_384.onnx", "optional": true }
+                { "path": "onnx/midas_v21_small_256.onnx", "label": "MiDaS v2.1 Small (63 MB)" },
+                { "path": "onnx/midas_v21_384.onnx", "optional": true, "label": "MiDaS v2.1 (397 MB)" },
+                { "path": "onnx/dpt_beit_large_512.onnx", "optional": true, "label": "DPT BEiT Large 512 (1.34 GB)" },
+                { "path": "onnx/dpt_beit_large_384.onnx", "optional": true, "label": "DPT BEiT Large 384 (1.34 GB)" },
+                { "path": "onnx/dpt_beit_base_384.onnx", "optional": true, "label": "DPT BEiT Base 384 (450 MB)" },
+                { "path": "onnx/dpt_swin2_large_384.onnx", "optional": true, "label": "DPT Swin2 Large 384 (832 MB)" },
+                { "path": "onnx/dpt_swin2_base_384.onnx", "optional": true, "label": "DPT Swin2 Base 384 (410 MB)" },
+                { "path": "onnx/dpt_swin2_tiny_256.onnx", "optional": true, "label": "DPT Swin2 Tiny 256 (157 MB)" },
+                { "path": "onnx/dpt_swin_large_384.onnx", "optional": true, "label": "DPT Swin Large 384 (854 MB)" },
+                { "path": "onnx/dpt_next_vit_large_384.onnx", "optional": true, "label": "DPT Next-ViT Large 384 (267 MB)" },
+                { "path": "onnx/dpt_levit_224.onnx", "optional": true, "label": "DPT LeViT 224 (136 MB)" },
+                { "path": "onnx/dpt_large_384.onnx", "optional": true, "label": "DPT Large 384 (1.27 GB)" }
             ]
         }
     ]

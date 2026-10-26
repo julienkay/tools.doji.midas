@@ -1,5 +1,6 @@
 using Doji.Chromatic;
 using Doji.AI.Depth;
+using Doji.AI.ModelHub;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -24,25 +25,21 @@ namespace MidasSample {
                 return;
             }
 
-            ModelType[] allModels = (ModelType[])Enum.GetValues(typeof(ModelType));
+            var allModels = Hub.GetModelFiles(Midas.PackageId);
             List<RenderTexture> tmpTextures = new List<RenderTexture>();
             // add source texture
             List<RenderTexture> outputTextures = new List<RenderTexture> {
                 GetTmpCopy(inputTexture)
             };
 
-            // Iterate over all Midas models
-            foreach (ModelType modelType in allModels) {
-                if (modelType == ModelType.Unknown) {
-                    continue;
-                }
-
-                if (modelType == ModelType.dpt_next_vit_large_384) {
+            // Iterate over the Midas models this project includes
+            foreach (HubModelFile model in allModels) {
+                if (model.RepoPath.Contains("dpt_next_vit_large_384")) {
                     continue; // skip because this one seems broken?
                 }
 
                 try {
-                    using (Midas midas = new Midas(modelType)) {
+                    using (Midas midas = Midas.FromPretrained(model.ToReference())) {
                         RenderTexture depth = midas.Result;
                         midas.EstimateDepth(inputTexture);
 
@@ -57,7 +54,7 @@ namespace MidasSample {
                         outputTextures.Add(coloredDepth);
                     }
                 } catch (Exception exception) {
-                    Debug.LogWarning($"Model {modelType} could not be loaded from AI Model Hub runtime data. Sync MiDaS repository in AI Model Hub first.\n{exception.Message}");
+                    Debug.LogWarning($"Model {model.DisplayName} could not be loaded.\n{exception.Message}");
                     outputTextures.Add(null);
                 }
             }

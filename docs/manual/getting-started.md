@@ -20,18 +20,18 @@ package (`tools.doji.onnx-model-loader`) to convert them.
 
 ## Basic Usage
 
-To start, create a 'Midas' instance. `CreateAsync` works on every platform, also when the model is
+To start, create a 'Midas' instance. `FromPretrainedAsync` works on every platform, also when the model is
 downloaded at runtime:
 
 ```CSharp
-Midas midas = await Midas.CreateAsync();
+Midas midas = await Midas.FromPretrainedAsync();
 ```
 
-The constructor loads the model without waiting. It works in the Editor and for bundled models on Windows,
+`FromPretrained` loads the model without waiting. It works in the Editor and for bundled models on Windows,
 macOS, Linux and iOS:
 
 ```CSharp
-var midas = new Midas();
+var midas = Midas.FromPretrained();
 ```
 
 Then you can pass in a Texture2D to @Doji.AI.Depth.Midas.EstimateDepth(Texture,System.Boolean)
@@ -53,7 +53,7 @@ midas.Dispose();
 You can reuse the same 'Midas' instance for multiple inferences. But if you only need it once, you might want to use the 'using' statement, so you don't need to worry about disposing it:
 
 ```CSharp
-using (Midas midas = new Midas()) {
+using (Midas midas = Midas.FromPretrained()) {
     // your code
 }
 ```
@@ -61,21 +61,47 @@ using (Midas midas = new Midas()) {
 A simple example on how to use the library can also be found in the 'Basic Sample' that can be imported via the Package Manager.
 
 
-## Choosing a Model Type
+## Choosing a Model
 
-The default model is @Doji.AI.Depth.ModelType.midas_v21_small_256. You can specify the model to be used in the Midas constructor.
-
-```CSharp
-var midas = new Midas(ModelType.dpt_beit_large_384);
-```
-
-You can also change the model on an existing 'Midas' instance through the @Doji.AI.Depth.ModelType property. Changing the model automatically disposes of the existing model and loads the new one without waiting, like the constructor.
+The default model is @Doji.AI.Depth.Midas.DefaultModel, MiDaS v2.1 Small. Pass the path of another model in
+the [julienkay/sentis-MiDaS](https://huggingface.co/julienkay/sentis-MiDaS) repository to load it. The project
+must include it in `Window > AI Model Hub`:
 
 ```CSharp
-midas.ModelType = ModelType.dpt_beit_large_384;
+var midas = await Midas.FromPretrainedAsync("onnx/dpt_beit_large_384.onnx");
 ```
 
-Note, that different models can have different output sizes, so changing the model might change the dimensions of the predicted depth map.
+To let users pick a model in the Inspector, add a `HubModelReference` field with the `HubModel` attribute. The
+dropdown lists the MiDaS models, and marks the ones the project does not include yet:
+
+```CSharp
+[HubModel(Midas.PackageId)]
+public HubModelReference Model = Midas.DefaultModel;
+
+private async void Start() {
+    _midas = await Midas.FromPretrainedAsync(Model);
+}
+```
+
+The samples use this field. `Hub.GetModelFilesAsync(Midas.PackageId)` lists the same models at runtime, for
+example for a settings menu.
+
+### Using your own model
+
+MiDaS also loads models that do not come through AI Model Hub:
+
+```CSharp
+var fromFile  = await Midas.FromPretrainedAsync(Path.Combine(Application.persistentDataPath, "depth.onnx"));
+var fromAsset = new Midas(myModelAsset);
+var fromModel = new Midas(ModelLoader.Load(path));
+```
+
+A path to a file loads that file: `.sentis` files directly, `.onnx` files after conversion. Converting ONNX files
+in a player needs the ONNX Model Loader package (`tools.doji.onnx-model-loader`). The input size comes from the
+model, so a MiDaS model you converted yourself works too.
+
+Note, that different models can have different output sizes, so the size of the predicted depth map depends on
+the model.
 
 For more information on available models and when to use which, see the [Models](~/manual/models.md) page.
 

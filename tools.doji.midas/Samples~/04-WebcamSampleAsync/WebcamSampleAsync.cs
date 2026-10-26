@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using Doji.AI.ModelHub;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -8,7 +9,8 @@ namespace Doji.AI.Depth.Samples {
 
     public class WebcamSampleAsync : MonoBehaviour {
 
-        public ModelType Model;
+        [HubModel(Midas.PackageId)]
+        public HubModelReference Model = Midas.DefaultModel;
 
         private Midas _midas;
         public Texture WebCam;
@@ -23,7 +25,7 @@ namespace Doji.AI.Depth.Samples {
 
         public async void Start() {
             // Loads the model from AI Model Hub; a model that is downloaded at runtime is fetched first.
-            var midas = await Midas.CreateAsync(Model);
+            var midas = await Midas.FromPretrainedAsync(Model);
             if (this == null) {
                 midas.Dispose();
                 return;
