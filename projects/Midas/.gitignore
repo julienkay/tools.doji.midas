@@ -92,3 +92,10 @@ Thumbs.db
 
 # Rider
 .idea/
+
+# Imported package samples and models staged for builds
+/[Aa]ssets/[Ss]amples/
+/[Aa]ssets/[Ss]amples.meta
+/[Aa]ssets/StreamingAssets/model-hub/
+/[Aa]ssets/StreamingAssets/model-hub.meta
+/[Aa]ssets/StreamingAssets.meta
