@@ -36,6 +36,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 - The async webcam sample no longer freezes when paused.
 - `GetMinMax` works when `NormalizeDepth` is on, and returns the range of the raw prediction. It used to fail on the CPU and GPU backends.
+- The samples work when `Active Input Handling` is set to `Input System Package (New)`. They used to throw `InvalidOperationException` every frame.
 
 ## [1.4.0] - 2025-06-27
 

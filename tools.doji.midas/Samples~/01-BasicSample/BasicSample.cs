@@ -19,6 +19,10 @@ namespace Doji.AI.Depth.Samples {
 
         public GameObject ExportButton;
 
+        private void Awake() {
+            SampleInput.UseMatchingUIInputModule();
+        }
+
         public async void Start () {
             // Loads the model from AI Model Hub; a model that is downloaded at runtime is fetched first.
             var midas = await Midas.FromPretrainedAsync(Model);
